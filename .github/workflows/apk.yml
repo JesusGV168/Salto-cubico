@@ -20,4 +20,14 @@ jobs:
           cp salto-cubico.html www/index.html
           npm init -y
           npm install @capacitor/core@7 @capacitor/cli@7 @capacitor/android@7
-          npx cap init "Salto Cubico" com.saltocubico.jueg
+          npx cap init "Salto Cubico" com.saltocubico.juego --web-dir www
+          npx cap add android
+          sed -i 's/<activity/<activity android:screenOrientation="sensorLandscape"/' android/app/src/main/AndroidManifest.xml
+      - name: Compilar
+        run: |
+          cd android
+          ./gradlew assembleDebug
+      - uses: actions/upload-artifact@v4
+        with:
+          name: SaltoCubico-APK
+          path: android/app/build/outputs/apk/debug/app-debug.apk
